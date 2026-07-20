@@ -14,5 +14,13 @@ llm = ChatGoogleGenerativeAI(
     google_api_key=API_KEY
 )
 
-response = llm.invoke("Hello, what can you do?")
-print(response.content)
+# response = llm.invoke("Hello, what can you do?")
+# print(response.content)
+
+messages = [
+    {"role": "system", "content": "You are a helpful assistant."},
+    {"role": "user", "content": "Hello, what can you do?"}
+]
+
+response = llm.invoke(messages)
+print(response.content[0]['text'])
